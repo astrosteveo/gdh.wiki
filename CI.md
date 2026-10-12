@@ -35,7 +35,7 @@ Keep both when changing the workflow. A new job that should run on the machine n
 | Service | systemd user unit `~/.config/systemd/user/actions-runner-gdh.service`, enabled for `default.target` |
 | Jobs' working folder | `~/.local/share/actions-runner/gdh/_work` |
 
-Lingering is on for the account (`loginctl show-user $USER -p Linger`), so the service starts at boot without a login. The runner runs as the user, so jobs get `XDG_RUNTIME_DIR` (weston needs it) and the same Godot, GPU and caches as a local run. The runner updates itself when GitHub releases a new version.
+systemd lingering is on for the account (`loginctl show-user $USER -p Linger` prints `Linger=yes`), which means systemd starts the account's user services at boot and keeps them running with nobody logged in. So the runner is up whenever the machine is. The runner runs as the user, so jobs get `XDG_RUNTIME_DIR` (weston needs it) and the same Godot, GPU and caches as a local run. The runner updates itself when GitHub releases a new version.
 
 When it was registered, the runner saved its PATH and environment in `.path` and `.env` in its folder, and jobs get those. After installing a tool in a folder that isn't on that PATH, add the folder to `.path` and restart the service.
 
